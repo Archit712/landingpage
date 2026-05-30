@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Numerologist & Destiny Coach | Align Your Life Path</title>
+    <meta name="description" content="Discover your true path, clear financial blocks, and unlock your destiny with premium, high-ticket numerology consultations.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           COLOR PALETTE & CSS VARIABLES
+           ========================================== */
+        :root {
+            --primary: #6C63FF;
+            --secondary: #8B5CF6;
+            --accent: #F59E0B;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gray: #64748B;
+            --glass: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================
+           BASE STYLES & RESET
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(108, 99, 255, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Typography & Utility */
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; }
+        p { color: var(--gray); }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .badge { display: inline-block; padding: 6px 16px; background: rgba(108, 99, 255, 0.1); color: var(--primary); border-radius: 50px; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+        
+        /* Glassmorphism utility */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(108, 99, 255, 0.4);
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Section Titles */
+        .section-title h2 { font-size: 40px; color: var(--dark); margin-bottom: 16px; }
+        .section-title p { max-width: 600px; margin: 0 auto 60px auto; font-size: 18px; }
+        .section-title span { color: var(--secondary); position: relative; }
+
+        /* Scroll Reveal base */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================
+           SECTION 1: HERO SECTION
+           ========================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.05) 0%, rgba(139, 92, 246, 0.05) 90%);
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; width: 400px; height: 400px; background: var(--primary);
+            filter: blur(150px); opacity: 0.15; top: -10%; right: -10%; z-index: 0;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; z-index: 1; }
+        .hero-text h1 { font-size: 54px; margin-bottom: 20px; background: linear-gradient(135deg, var(--dark) 60%, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text .subheadline { font-size: 20px; color: var(--gray); margin-bottom: 30px; }
+        .hero-benefits { list-style: none; margin-bottom: 35px; }
+        .hero-benefits li { display: flex; align-items: center; gap: 12px; font-size: 16px; margin-bottom: 12px; color: var(--dark); font-weight: 500; }
+        .hero-benefits i { color: var(--accent); font-size: 18px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+        
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+        .profile-wrapper { width: 380px; height: 480px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 30px; position: relative; overflow: visible; box-shadow: var(--shadow); }
+        .profile-img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
+        
+        /* Floating Cards */
+        .floating-card { position: absolute; padding: 16px; display: flex; align-items: center; gap: 12px; animation: float 4s ease-in-out infinite; }
+        .floating-card-1 { bottom: 40px; left: -50px; }
+        .floating-card-2 { top: 60px; right: -50px; animation-delay: 2s; }
+        .floating-card i { font-size: 24px; color: var(--accent); background: rgba(245, 158, 11, 0.1); padding: 10px; border-radius: 12px; }
+        .floating-card .num { font-weight: 700; font-size: 18px; color: var(--dark); }
+        .floating-card .label { font-size: 12px; color: var(--gray); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: var(--gray); font-weight: 500; }
+        .scroll-indicator i { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } 60% { transform: translateY(-3px); } }
+
+        /* ==========================================
+           SECTION 2: TRUST BAR
+           ========================================== */
+        .trust-bar { background: var(--white); border-y: 1px solid rgba(15, 23, 42, 0.05); padding: 40px 0; box-shadow: var(--shadow); }
+        .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .counter-item .count { font-size: 42px; font-weight: 800; color: var(--primary); margin-bottom: 5px; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .counter-item .label { font-size: 14px; font-weight: 600; color: var(--dark); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ==========================================
+           SECTION 3: PROBLEM AWARENESS
+           ========================================== */
+        .problems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .problem-card { padding: 40px 30px; transition: var(--transition); text-align: center; border-radius: 20px; background: var(--white); border: 1px solid rgba(15, 23, 42, 0.05); }
+        .problem-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08); border-color: rgba(139, 92, 246, 0.2); }
+        .problem-card i { font-size: 36px; color: #EF4444; background: rgba(239, 68, 68, 0.1); width: 70px; height: 70px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-bottom: 24px; }
+        .problem-card h3 { font-size: 20px; margin-bottom: 12px; color: var(--dark); }
+
+        /* ==========================================
+           SECTION 4: SERVICES
+           ========================================== */
+        .services { background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%); }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card { padding: 40px 30px; transition: var(--transition); border-radius: 20px; background: var(--white); border: 1px solid rgba(15, 23, 42, 0.05); position: relative; overflow: hidden; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(108, 99, 255, 0.1); border-color: rgba(108, 99, 255, 0.3); }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary), var(--secondary)); opacity: 0; transition: var(--transition); }
+        .service-card:hover::before { opacity: 1; }
+        .service-card i { font-size: 32px; color: var(--primary); margin-bottom: 24px; display: block; }
+        .service-card h3 { font-size: 22px; margin-bottom: 14px; }
+        .service-card p { margin-bottom: 24px; font-size: 15px; }
+        .service-card .btn-link { color: var(--secondary); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+        .service-card .btn-link:hover i { transform: translateX(4px); }
+        .service-card .btn-link i { transition: var(--transition); font-size: 14px; }
+
+        /* ==========================================
+           SECTION 5: ABOUT
+           ========================================== */
+        .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
+        .about-visual { position: relative; }
+        .about-img-wrapper { width: 100%; height: 500px; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); }
+        .about-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .about-experience-badge { position: absolute; bottom: -20px; right: -20px; padding: 24px; text-align: center; }
+        .about-experience-badge .num { font-size: 36px; font-weight: 800; color: var(--primary); display: block; line-height: 1; }
+        .about-experience-badge .text { font-size: 12px; font-weight: 600; color: var(--dark); text-transform: uppercase; letter-spacing: 1px; }
+        .about-content h2 { font-size: 40px; margin-bottom: 20px; }
+        .about-content .bio { font-size: 16px; margin-bottom: 24px; }
+        .about-badges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
+        .about-badge-item { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 12px; background: var(--white); border: 1px solid rgba(15, 23, 42, 0.04); }
+        .about-badge-item i { font-size: 24px; color: var(--accent); }
+        .about-badge-item span { font-weight: 600; font-size: 14px; color: var(--dark); }
+
+        /* ==========================================
+           SECTION 6: BENEFITS (BEFORE / AFTER)
+           ========================================== */
+        .transformation-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 40px; position: relative; }
+        .transformation-grid::shadow { content: 'VS'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--white); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--gray); box-shadow: var(--shadow); border: 1px solid rgba(15, 23, 42, 0.05); }
+        .trans-column { padding: 40px; border-radius: 24px; }
+        .trans-column.before { background: rgba(239, 68, 68, 0.03); border: 1px solid rgba(239, 68, 68, 0.1); }
+        .trans-column.after { background: rgba(16, 185, 129, 0.03); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .trans-column h3 { font-size: 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+        .trans-column.before h3 { color: #EF4444; }
+        .trans-column.after h3 { color: #10B981; }
+        .trans-list { list-style: none; }
+        .trans-list li { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; font-size: 16px; font-weight: 500; }
+        .trans-list li i { margin-top: 4px; font-size: 18px; }
+        .trans-column.before i { color: #EF4444; }
+        .trans-column.after i { color: #10B981; }
+
+        /* ==========================================
+           SECTION 7: TESTIMONIALS CAROUSEL
+           ========================================== */
+        .testimonials { background: var(--white); overflow: hidden; }
+        .carousel-container { position: relative; max-width: 850px; margin: 0 auto; padding: 0 40px; }
+        .carousel-wrapper { overflow: hidden; width: 100%; }
+        .carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 100%; }
+        .testimonial-slide { min-width: 100%; width: 100%; padding: 20px; box-sizing: border-box; }
+        .testimonial-card { padding: 50px; text-align: center; border-radius: 24px; background: var(--light); position: relative; }
+        .testimonial-card .quote-icon { font-size: 40px; color: rgba(108, 99, 255, 0.15); margin-bottom: 20px; display: block; }
+        .testimonial-card p { font-size: 18px; font-style: italic; color: var(--dark); margin-bottom: 30px; position: relative; z-index: 1; }
+        .client-info { display: flex; align-items: center; justify-content: center; gap: 16px; }
+        .client-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        .client-details h4 { font-size: 16px; margin-bottom: 2px; }
+        .stars { color: var(--accent); font-size: 14px; }
+        
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: var(--white); border: 1px solid rgba(15, 23, 42, 0.1); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); z-index: 10; box-shadow: var(--shadow); }
+        .carousel-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+        .carousel-btn-prev { left: -10px; }
+        .carousel-btn-next { right: -10px; }
+        .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(108, 99, 255, 0.2); cursor: pointer; transition: var(--transition); }
+        .dot.active { background: var(--primary); width: 24px; border-radius: 10px; }
+
+        /* ==========================================
+           SECTION 8: SUCCESS STORIES
+           ========================================== */
+        .stories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .story-card { background: var(--white); border-radius: 24px; border: 1px solid rgba(15, 23, 42, 0.05); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+        .story-card:hover { transform: translateY(-5px); }
+        .story-header { padding: 24px 32px; background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(139, 92, 246, 0.05)); border-b: 1px solid rgba(15, 23, 42, 0.05); }
+        .story-header h3 { font-size: 20px; color: var(--dark); }
+        .story-body { padding: 32px; }
+        .story-step { margin-bottom: 20px; position: relative; padding-left: 32px; }
+        .story-step:last-child { margin-bottom: 0; }
+        .story-step i { position: absolute; left: 0; top: 4px; font-size: 18px; }
+        .story-step.prob i { color: #EF4444; }
+        .story-step.sol i { color: var(--primary); }
+        .story-step.res i { color: #10B981; }
+        .story-step h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .story-step p { font-size: 15px; }
+
+        /* ==========================================
+           SECTION 9: HOW IT WORKS
+           ========================================== */
+        .timeline { position: relative; max-width: 900px; margin: 40px auto 0 auto; padding: 20px 0; }
+        .timeline::before { content: ''; position: absolute; width: 4px; background: rgba(108, 99, 255, 0.1); top: 0; bottom: 0; left: 50%; transform: translateX(-50%); }
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; }
+        .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background-color: var(--white); border: 4px solid var(--primary); top: 15px; border-radius: 50%; z-index: 1; transition: var(--transition); }
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; }
+        .timeline-item.right::after { left: -10px; }
+        .timeline-content { padding: 24px; background: var(--white); position: relative; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid rgba(15, 23, 42, 0.04); }
+        .timeline-content .step-num { font-size: 14px; font-weight: 700; color: var(--secondary); margin-bottom: 6px; block-size: auto; }
+        .timeline-content h3 { font-size: 18px; margin-bottom: 8px; }
+        .timeline-item:hover::after { background-color: var(--accent); transform: scale(1.2); }
+
+        /* ==========================================
+           SECTION 10: SPECIAL OFFER
+           ========================================== */
+        .offer { background: linear-gradient(135deg, rgba(108, 99, 255, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%); }
+        .offer-card { max-width: 800px; margin: 0 auto; padding: 60px; border-radius: 32px; border: 1px solid rgba(108, 99, 255, 0.15); text-align: center; position: relative; overflow: hidden; }
+        .offer-card::before { content: ''; position: absolute; top: -100px; right: -100px; width: 200px; height: 200px; background: rgba(245, 158, 11, 0.05); border-radius: 50%; }
+        .offer-badge { position: absolute; top: 30px; right: 30px; background: var(--accent); color: var(--dark); font-weight: 700; padding: 6px 16px; border-radius: 50px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .price-container { margin: 30px 0; }
+        .price-container .val { font-size: 20px; text-decoration: line-through; color: var(--gray); }
+        .price-container .current { font-size: 56px; font-weight: 800; color: var(--dark); display: block; }
+        .offer-bonuses { text-align: left; max-width: 500px; margin: 30px auto; background: rgba(255, 255, 255, 0.6); padding: 24px; border-radius: 16px; border: 1px solid rgba(15, 23, 42, 0.04); }
+        .offer-bonuses h4 { font-size: 16px; margin-bottom: 14px; text-align: center; color: var(--secondary); }
+        .offer-bonuses ul { list-style: none; }
+        .offer-bonuses li { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 15px; font-weight: 500; }
+        .offer-bonuses i { color: #10B981; }
+        .guarantee { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; font-size: 14px; font-weight: 600; color: var(--gray); }
+        .guarantee i { color: var(--primary); font-size: 18px; }
+
+        /* ==========================================
+           SECTION 11: VIDEO SECTION
+           ========================================== */
+        .video-wrapper { max-width: 800px; margin: 0 auto; position: relative; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 16/9; background: #000; }
+        .video-placeholder { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+        .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: none; }
+        .play-btn i { font-size: 28px; color: var(--primary); margin-left: 4px; }
+        .play-btn:hover { transform: translate(-50%, -50%) scale(1.1); background: var(--primary); }
+        .play-btn:hover i { color: var(--white); }
+
+        /* ==========================================
+           SECTION 12: FAQ (ACCORDION)
+           ========================================== */
+        .faq { background: var(--white); }
+        .faq-max { max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding: 12px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-trigger { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: none; padding: 16px 8px; text-align: left; font-size: 18px; font-weight: 600; color: var(--dark); cursor: pointer; transition: var(--transition); }
+        .faq-trigger i { font-size: 16px; color: var(--primary); transition: var(--transition); }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; padding: 0 8px; }
+        .faq-content p { font-size: 15px; padding-bottom: 16px; line-height: 1.7; }
+        .faq-item.active .faq-trigger { color: var(--primary); }
+        .faq-item.active .faq-trigger i { transform: rotate(180deg); }
+
+        /* ==========================================
+           SECTION 13: LEAD GENERATION FORM
+           ========================================== */
+        .form-section { background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(139, 92, 246, 0.05)); }
+        .form-container { max-width: 650px; margin: 0 auto; padding: 40px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow); }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: span 2; }
+        .form-group label { font-size: 14px; font-weight: 600; color: var(--dark); }
+        .form-control { width: 100%; padding: 14px 18px; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; transition: var(--transition); background: var(--light); }
+        .form-control:focus { outline: none; border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        .form-container .btn { width: 100%; padding: 16px; font-size: 16px; border-radius: 10px; margin-top: 10px; }
+
+        /* ==========================================
+           SECTION 14: FINAL CTA
+           ========================================== */
+        .final-cta { text-align: center; position: relative; background: linear-gradient(135deg, var(--dark) 0%, #1E1B4B 100%); color: var(--white); overflow: hidden; }
+        .final-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%); }
+        .final-cta h2 { font-size: 46px; margin-bottom: 20px; }
+        .final-cta p { color: #94A3B8; font-size: 18px; max-width: 600px; margin: 0 auto 40px auto; }
+
+        /* ==========================================
+           SECTION 15: FOOTER
+           ========================================== */
+        footer { background: #090D16; color: #94A3B8; padding: 60px 0 30px 0; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h3 { color: var(--white); font-size: 22px; margin-bottom: 16px; }
+        .footer-brand p { color: #64748B; margin-bottom: 20px; font-size: 14px; }
+        .footer-socials { display: flex; gap: 12px; }
+        .footer-socials a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); color: var(--white); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: var(--transition); }
+        .footer-socials a:hover { background: var(--primary); transform: translateY(-2px); }
+        .footer-links h4 { color: var(--white); font-size: 16px; margin-bottom: 16px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #94A3B8; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--white); }
+        .footer-disclaimer { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #475569; font-size: 12px; }
+
+        /* ==========================================
+           POPUP SYSTEM (TIMED & EXIT INTENT)
+           ========================================== */
+        .popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .popup-overlay.active { opacity: 1; pointer-events: auto; }
+        .popup-wrapper { width: 100%; max-width: 500px; padding: 40px; position: relative; transform: scale(0.9); transition: transform 0.4s ease; margin: 20px; }
+        .popup-overlay.active .popup-wrapper { transform: scale(1); }
+        .popup-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 20px; color: var(--gray); cursor: pointer; transition: var(--transition); }
+        .popup-close:hover { color: var(--dark); }
+        .popup-wrapper h3 { font-size: 24px; margin-bottom: 10px; text-align: center; }
+        .popup-wrapper p { text-align: center; margin-bottom: 24px; font-size: 14px; }
+        .popup-wrapper .form-group { margin-bottom: 16px; }
+        .popup-wrapper .btn { width: 100%; margin-top: 10px; }
+
+        /* ==========================================
+           FLOATING ELEMENTS & STICKY BAR
+           ========================================== */
+        .floating-whatsapp { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 30px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 999; text-decoration: none; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        .sticky-mobile-cta { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); padding: 12px 20px; border-top: 1px solid rgba(15, 23, 42, 0.08); display: none; z-index: 998; box-shadow: 0 -10px 30px rgba(0,0,0,0.05); }
+        .sticky-mobile-cta .btn { width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; }
+
+        /* ==========================================
+           RESPONSIVE BREAKPOINTS
+           ========================================== */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-text h1 { font-size: 42px; }
+            .hero-benefits { display: inline-block; text-align: left; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { order: -1; margin-bottom: 20px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .problems-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 60px 0; }
+            .section-title h2 { font-size: 30px; }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .problems-grid, .services-grid, .stories-grid, .transformation-grid { grid-template-columns: 1fr; }
+            .transformation-grid::shadow { display: none; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; }
+            .timeline-item.left { text-align: left; }
+            .timeline-item.left::after, .timeline-item.right::after { left: 20px; transform: translateX(-50%); }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .form-container, .testimonial-card, .offer-card { padding: 24px; }
+            .price-container .current { font-size: 40px; }
+            .final-cta h2 { font-size: 32px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .sticky-mobile-cta { display: block; }
+            .floating-whatsapp { bottom: 85px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+            .profile-wrapper { width: 280px; height: 360px; }
+            .floating-card-1 { left: -20px; bottom: 20px; }
+            .floating-card-2 { right: -20px; top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <a href="https://wa.me/1234567890?text=I%20want%20to%20book%20a%20numerology%20consultation" class="floating-whatsapp" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="sticky-mobile-cta">
+        <a href="#book-now" class="btn btn-primary">Book Consultation Call</a>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <span class="badge"><i class="fas fa-star"></i> High-Ticket Destiny Coaching</span>
+                    <h1>Your Numbers Hold The Map To Your Hidden Destiny</h1>
+                    <p class="subheadline">Decode your unique energetic frequency, break free from recurring blocks, and realign with absolute abundance through elite precision numerology.</p>
+                    <ul class="hero-benefits">
+                        <li><i class="fas fa-check-circle"></i> Clear financial and career limitations</li>
+                        <li><i class="fas fa-check-circle"></i> Discover your precise life path and calling</li>
+                        <li><i class="fas fa-check-circle"></i> Harmonize personal & business relationships</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a href="#book-now" class="btn btn-primary">Book Discovery Call <i class="fas fa-arrow-right"></i></a>
+                        <a href="https://wa.me/1234567890" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat Live</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="profile-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600" alt="Destiny Coach" class="profile-img">
+                        
+                        <div class="floating-card floating-card-1 glass-card">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <div class="num">4.9/5</div>
+                                <div class="label">Client Rating</div>
+                            </div>
+                        </div>
+                        <div class="floating-card floating-card-2 glass-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <div class="num">5,000+</div>
+                                <div class="label">Destinies Aligned</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to Explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="counter-item">
+                    <div class="count" data-target="5200">0</div>
+                    <div class="label">Clients Served</div>
+                </div>
+                <div class="counter-item">
+                    <div class="count" data-target="12">0</div>
+                    <div class="label">Years Experience</div>
+                </div>
+                <div class="counter-item">
+                    <div class="count" data-target="99">0</div>
+                    <div class="label">Success Rate %</div>
+                </div>
+                <div class="counter-item">
+                    <div class="count" data-target="45">0</div>
+                    <div class="label">Countries Reached</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Are You Struggling With Any Of These?</h2>
+                <p>When your external efforts don't match your structural blueprint, life feels like uphill friction.</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Career Confusion</h3>
+                    <p>Feeling fundamentally misaligned with your job or corporate path despite extreme effort.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-ban"></i>
+                    <h3>Financial Blocks</h3>
+                    <p>Hitting invisible income glass ceilings or experiencing sudden, random wealth drains.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Relationship Issues</h3>
+                    <p>Attracting repeating dynamics, toxic ties, or persistent miscommunications in romance.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-chart-line-down"></i>
+                    <h3>Business Challenges</h3>
+                    <p>Stagnating launch scaling, partner mismatches, or sudden brand momentum collapses.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Lack of Confidence</h3>
+                    <p>Second-guessing critical choices, major macro visions, and inner guidance mechanisms.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-sync"></i>
+                    <h3>Repeating Life Patterns</h3>
+                    <p>Encountering the same setbacks every year on loop, like an invisible code restriction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding services reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Premium <span>Consultations & Alignment</span></h2>
+                <p>Bespoke deep-dives meticulously mapping architectural energetic systems for leaders.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-fingerprint"></i>
+                    <h3>Life Path Number Reading</h3>
+                    <p>An extensive audit illuminating your primary natal incarnation matrix profile and natural core traits.</p>
+                    <a href="#book-now" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-compass"></i>
+                    <h3>Destiny Number Analysis</h3>
+                    <p>Unpack exactly what legacy objective actions you must express out into reality to maintain alignment.</p>
+                    <a href="#book-now" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-signature"></i>
+                    <h3>Name Numerology Adjustment</h3>
+                    <p>Refining expression naming blueprints to optimize systemic harmony and remove internal phonetic friction.</p>
+                    <a href="#book-now" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Number Analysis</h3>
+                    <p>Optimize your primary everyday business communication frequency matrices for magnetic opportunities.</p>
+                    <a href="#book-now" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Business Numerology</h3>
+                    <p>Corporate identity, entity registration timing, and branding configuration designed for velocity scaling.</p>
+                    <a href="#book-now" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>Relationship Compatibility</h3>
+                    <p>Intertwining compound matrix blueprints to reveal energetic synergies or points of critical balance.</p>
+                    <a href="#book-now" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual">
+                    <div class="about-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=600" alt="Expert Numerologist">
+                    </div>
+                    <div class="about-experience-badge glass-card">
+                        <span class="num">12+</span>
+                        <span class="text">Years Top Mastery</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="badge">The Mentor Behind The Numbers</span>
+                    <h2>Meet Coach Evelyn Vance</h2>
+                    <p class="bio">For over a decade, I have sat at the intersection of mathematical structures and spiritual cosmology, decoding the baseline patterns that dictate human trajectory. I treat numerology not as abstract luck forecasting, but as hard energetic architecture.</p>
+                    <p class="bio">Having worked with multi-millionaire founders, high-level creators, and executives worldwide, my practice aims to replace exhausting systemic resistance with frictionless clarity.</p>
+                    
+                    <div class="about-badges">
+                        <div class="about-badge-item">
+                            <i class="fas fa-certificate"></i>
+                            <span>Certified Master Numerologist</span>
+                        </div>
+                        <div class="about-badge-item">
+                            <i class="fas fa-history"></i>
+                            <span>15,000+ Individual Hours</span>
+                        </div>
+                        <div class="about-badge-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Global Excellence Awardee</span>
+                        </div>
+                        <div class="about-badge-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Elite Metaphysical Mentor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding services reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>The Structural <span>Transformation</span> Spectrum</h2>
+                <p>Observe the shifts that occur when your individual expression code transitions from structural noise into harmonic calibration.</p>
+            </div>
+            <div class="transformation-grid">
+                <div class="trans-column before">
+                    <h3><i class="fas fa-exclamation-triangle"></i> The Misaligned State</h3>
+                    <ul class="trans-list">
+                        <li><i class="fas fa-times"></i> <strong>Confusion:</strong> Wandering blind through random career pivots without clarity.</li>
+                        <li><i class="fas fa-times"></i> <strong>Stress:</strong> Constantly hitting unexplainable brick walls at structural thresholds.</li>
+                        <li><i class="fas fa-times"></i> <strong>Wrong Decisions:</strong> Signing deals or entering dynamics at peak adverse timing.</li>
+                        <li><i class="fas fa-times"></i> <strong>Lack of Clarity:</strong> Feeling detached from your profound cosmic purpose.</li>
+                    </ul>
+                </div>
+                <div class="trans-column after">
+                    <h3><i class="fas fa-check-circle"></i> The Calibrated State</h3>
+                    <ul class="trans-list">
+                        <li><i class="fas fa-check"></i> <strong>Confidence:</strong> Absolute objective understanding of every major macro decision.</li>
+                        <li><i class="fas fa-check"></i> <strong>Direction:</strong> Stepping cleanly down your high-yield, low-friction life path.</li>
+                        <li><i class="fas fa-check"></i> <strong>Better Opportunities:</strong> Attracting perfectly synced relationships & partnerships.</li>
+                        <li><i class="fas fa-check"></i> <strong>Improved Flow:</strong> Experiencing continuous growth and synchronization across horizons.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding testimonials reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Words From The <span>Calibrated Circle</span></h2>
+                <p>Read authentic case transformation accounts from individuals who restructured their energetic frequencies.</p>
+            </div>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn carousel-btn-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn carousel-btn-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+                
+                <div class="carousel-wrapper">
+                    <div class="carousel-track">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p>"Evelyn's name numerology reconfiguration saved my tech platform. Within 45 days of shifting our core legal identity structure, an unexpected funding round closed seamlessly after 8 months of complete silence."</p>
+                                <div class="client-info">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Client 1" class="client-img">
+                                    <div class="client-details">
+                                        <h4>Sarah Jenkins</h4>
+                                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p>"I was skeptical about mobile and name analysis. But the custom roadmap Evelyn produced diagnosed exactly why my prior three joint business ventures fragmented. I feel unified in direction now."</p>
+                                <div class="client-info">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Client 2" class="client-img">
+                                    <div class="client-details">
+                                        <h4>Marcus Thorne</h4>
+                                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p>"The Life Path blueprint clarity is unmatched. I transitioned out of toxic management structures with complete poise. My private consult felt like seeing a code level breakdown of my entire soul timeline."</p>
+                                <div class="client-info">
+                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" alt="Client 3" class="client-img">
+                                    <div class="client-details">
+                                        <h4>Elena Rostova</h4>
+                                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p>"Evelyn Vance is in a completely different class. This isn't generic horoscopes. This is mathematically sound energetic tracking that yields high tangible transformation quickly."</p>
+                                <div class="client-info">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="Client 4" class="client-img">
+                                    <div class="client-details">
+                                        <h4>David K.</h4>
+                                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p>"Our corporate executive team alignment tracking sessions have saved us millions in structural mis-hires over the past year alone. This is an essential leadership optimization layer."</p>
+                                <div class="client-info">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Client 5" class="client-img">
+                                    <div class="client-details">
+                                        <h4>Amanda Ross</h4>
+                                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p>"The sheer strategic value of knowing my personal macro financial cycles changed how I plan asset acquisitions. Absolute clarity replaces guesswork entirely."</p>
+                                <div class="client-info">
+                                    <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150" alt="Client 6" class="client-img">
+                                    <div class="client-details">
+                                        <h4>Jonathan Vance</h4>
+                                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Real Strategic <span>Case Studies</span></h2>
+                <p>Tangible evidence of systematic adjustment across dynamic real-world scenarios.</p>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-header">
+                        <h3>Case Study: Restructuring Corporate Velocity</h3>
+                    </div>
+                    <div class="story-body">
+                        <div class="story-step prob">
+                            <i class="fas fa-minus-circle"></i>
+                            <h4>The Problem</h4>
+                            <p>An e-commerce founder struck at a $2M annual stagnation line for 36 consecutive months with high system overhead burnout.</p>
+                        </div>
+                        <div class="story-step sol">
+                            <i class="fas fa-sync-alt"></i>
+                            <h4>The Solution</h4>
+                            <p>Analyzed company registration data, executing a corporate name modification to harmonic code 24 and balancing primary bank account sequences.</p>
+                        </div>
+                        <div class="story-step res">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>The Result</h4>
+                            <p>Scale broke cleanly to $4.8M inside 6 operational months, with a 40% reductions in ongoing infrastructure friction.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-header">
+                        <h3>Case Study: Reclaiming Individual Calling</h3>
+                    </div>
+                    <div class="story-body">
+                        <div class="story-step prob">
+                            <i class="fas fa-minus-circle"></i>
+                            <h4>The Problem</h4>
+                            <p>A senior law partner experiencing profound personal exhaustion, system-wide anxiety, and alignment loss.</p>
+                        </div>
+                        <div class="story-step sol">
+                            <i class="fas fa-sync-alt"></i>
+                            <h4>The Solution</h4>
+                            <p>Identified a complete mismatch between current practice sectors and deep internal Life Path Number 7 profile blueprints.</p>
+                        </div>
+                        <div class="story-step res">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>The Result</h4>
+                            <p>Transitioned into human-rights advisory work and global legacy consulting; reported complete emotional resolution within 90 days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding services reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Your Blueprint Alignment <span>Protocol</span></h2>
+                <p>The structured 4-step process to onboarding and custom systemic translation.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="step-num">01 / DISCOVERY</div>
+                        <h3>Fill Structural Onboarding Form</h3>
+                        <p>Submit your complete birth coordinates, phonetic name matrices, and current operational constraints through our encrypted secure vault portal.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="step-num">02 / INTERACTION</div>
+                        <h3>1-on-1 Consultation Call</h3>
+                        <p>Lock in your dedicated deep-dive strategy matrix alignment assessment to systematically unpack your primary developmental blind spots.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="step-num">03 / CALCULATION</div>
+                        <h3>Deep Numerology Synthesis</h3>
+                        <p>Coach Evelyn runs your numbers through extensive structural matrix variations to identify optimization opportunities and blocks.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="step-num">04 / EMBODIMENT</div>
+                        <h3>Personalized Execution Blueprint</h3>
+                        <p>Receive your customized, high-tier architectural shift map containing immediate activation items to unlock immediate natural resonance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="offer-card glass-card">
+                <span class="offer-badge">Limited Slots Allotted</span>
+                <h2 style="font-size: 36px; margin-bottom: 12px;">The Elite Alignment Experience</h2>
+                <p style="max-width: 550px; margin: 0 auto;">Secure an exclusive master-level deep dive directly with Coach Evelyn Vance.</p>
+                
+                <div class="price-container">
+                    <span class="val">Regular Access $1,250</span>
+                    <span class="current">$497</span>
+                </div>
+                
+                <div class="offer-bonuses">
+                    <h4>Exclusive Dynamic High-Ticket Inclusions:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 90-Minute Dedicated Live 1:1 Consultation Session ($750 Value)</li>
+                        <li><i class="fas fa-check"></i> Custom 45-Page Deep Destiny Audit Dossier ($350 Value)</li>
+                        <li><i class="fas fa-check"></i> 12-Month Macro-Cycle Strategic Timing Roadmap ($250 Value)</li>
+                        <li><i class="fas fa-check"></i> BONUS: Signature Mobile & Name Remedy Guide ($150 Value)</li>
+                    </ul>
+                </div>
+
+                <a href="#book-now" class="btn btn-primary" style="padding: 18px 45px; font-size: 18px;">Claim Your Alignment Call Now <i class="fas fa-bolt"></i></a>
+                
+                <div class="guarantee">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>100% Unconditional Alignment Insights Guarantee</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding services reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>See The <span>Impact Live</span></h2>
+                <p>Listen to real strategic audio/visual breakdowns from our inner executive circle.</p>
+            </div>
+            
+            <div class="video-wrapper">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200" alt="Video Thumbnail" class="video-placeholder">
+                <button class="play-btn" onclick="alert('Video playing placeholder link clicked! Replace with your actual video embed, Vimeo, or YouTube link.')" aria-label="Play video testimonial">
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding faq reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Frequently Asked <span>Inquiries</span></h2>
+                <p>Answers to crucial structural questions regarding high-tier coaching alignment work.</p>
+            </div>
+            
+            <div class="faq-max">
+                <div class="faq-item">
+                    <button class="faq-trigger">What exactly makes premium numerology different from online generators? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>Generic web platforms utilize standard single equations isolated from systemic context. Premium numerology tracks compound overlapping frequencies, phonetic name resonance variants, and current multi-year transit equations simultaneously to construct a completely multi-dimensional blueprint map.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">How soon do clients notice tangible directional changes? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>While subtle psychological relief is often immediate following structural confirmation, tangible shifts in career dynamics, opportunity flow, and transaction velocity typically mature within 30 to 60 days of initiating formal phonetical or environmental adjustments.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">Do I need to legally change my name across state documents? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>Rarely. Energy responds strictly to social activation and phonetic repetition. In 95% of client scenarios, modifying digital profile signatures, email displays, and casual everyday writing formats creates the required systemic shift without heavy bureaucratic paperwork.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">Can this help scale a stagnant business or start-up enterprise? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>Absolutely. Business numerology aligns corporate launch dates, identity matrices, and shareholder equity configurations to neutralize core structural conflict, allowing market positioning execution to produce optimal revenue velocity.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">What precise coordinate details must I prepare for our deep session? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>You will need to supply your exact calendar date of birth, legal name spelling as it stands on standard official identifications, and the spellings of any alternative variations you currently use frequently in day-to-day life.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">Is this process anchored in specific religious practices? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>No. This is structural, universal metaphysics and pattern calculation. It maps systemic resonance mathematics that function universally, completely independent of individual traditional background convictions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">How secure is my private energetic coordinate profile safety? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>We enforce extreme high-tier compliance standards. Every client file, birth metric document, and consultation record remains strictly confidential and entirely offline within our private client storage arrays.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">What if my matrix readings show negative outcome codes? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>There are no inherently negative codes in systemic numerology—only dense resistance points or unchanneled power. Every code contains high-yield structural pathways when correctly diagnosed and intentionally redirected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book-now" class="section-padding form-section reveal">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Initiate Your Personal <span>Calibration</span></h2>
+                <p>Complete the validation fields below to check system availability and request an alignment session.</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="landingForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Legal Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNum">Phone / WhatsApp Number</label>
+                            <input type="tel" id="phoneNum" class="form-control" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailAddr">Email Address</label>
+                            <input type="email" id="emailAddr" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate">Date of Birth</label>
+                            <input type="date" id="birthDate" class="form-control" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="userMsg">What is the biggest personal or professional bottleneck you need to clear?</label>
+                            <textarea id="userMsg" class="form-control" placeholder="Share your current challenges..." required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Secure Master Consultation Call <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding final-cta reveal">
+        <div class="container">
+            <h2>Your Numbers Already Hold The Answers</h2>
+            <p>Stop fighting blind structural resistance. Step cleanly into your calculated highest timeline path starting today.</p>
+            <a href="#book-now" class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent), #D97706); box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2); color: var(--dark);">Align Your Destiny Code <i class="fas fa-bolt"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>VANCE METAPHYSICAL</h3>
+                    <p>High-ticket strategic architectural numerology for elite founders, leaders, and transformation seekers worldwide.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Core Alignments</h4>
+                    <ul>
+                        <li><a href="#book-now">Life Path Analysis</a></li>
+                        <li><a href="#book-now">Name Corrections</a></li>
+                        <li><a href="#book-now">Corporate Blueprinting</a></li>
+                        <li><a href="#book-now">Relationship Synergy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Direct Contact</h4>
+                    <ul>
+                        <li><span style="color: var(--white);">Email:</span> evelyn@vancenumerology.internal</li>
+                        <li><span style="color: var(--white);">Hours:</span> Mon - Fri / 9AM - 6PM EST</li>
+                        <li><a href="#book-now">Request Private Audits</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <p>Disclaimer: Numerology readings and destiny coaching insights are tools designed to support strategic self-awareness. All financial, legal, or health choices made following insights remain under the sovereign discretion of the client. results vary based on individual activation variables.</p>
+                <p style="margin-top: 15px;">&copy; 2026 Vance Metaphysical Alignment. All Rights Reserved Across Timelines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="leadPopup" class="popup-overlay">
+        <div class="popup-wrapper glass-card" style="background: var(--white);">
+            <button class="popup-close" onclick="closePopup('leadPopup')" aria-label="Close popup">&times;</button>
+            <h3>Unlock Your Master Path</h3>
+            <p>Slots for private assessments close weekly. Submit your primary coordinates immediately to request early priority entry.</p>
+            <form onsubmit="handlePopupSubmit(event, 'leadPopup')">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" class="form-control" placeholder="WhatsApp Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Claim Reserved Assessment</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="exitPopup" class="popup-overlay">
+        <div class="popup-wrapper glass-card" style="background: linear-gradient(135deg, var(--dark) 0%, #111827 100%); color: var(--white);">
+            <button class="popup-close" onclick="closePopup('exitPopup')" style="color: rgba(255,255,255,0.6);" aria-label="Close popup">&times;</button>
+            <h3 style="color: var(--white);">Wait! Don't Return to Structural Friction...</h3>
+            <p style="color: #94A3B8;">Download the exclusive "2026 Sovereign Destiny Strategy Guide" containing immediate blueprint rules for free before you go.</p>
+            <form onsubmit="handlePopupSubmit(event, 'exitPopup')">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Your Name" style="background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.1);" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Your Best Email" style="background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.1);" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="background: var(--accent); color: var(--dark);">Send My Free Blueprint Guide <i class="fas fa-download"></i></button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // --- 1. GLOBAL LOADER HIDING ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+            
+            // Initiate Timed Lead Capture Popup (Opens automatically after 2 seconds)
+            setTimeout(() => {
+                if(!localStorage.getItem('timedPopupShown')) {
+                    openPopup('leadPopup');
+                    localStorage.setItem('timedPopupShown', 'true');
+                }
+            }, 2000);
+        });
+
+        // --- 2. ACCORDION CONTROLS (FAQ) ---
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const parent = trigger.parentElement;
+                const content = trigger.nextElementSibling;
+                
+                if (parent.classList.contains('active')) {
+                    content.style.maxHeight = null;
+                    parent.classList.remove('active');
+                } else {
+                    // Close other active panels
+                    document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+                        activeItem.classList.remove('active');
+                        activeItem.querySelector('.faq-content').style.maxHeight = null;
+                    });
+                    
+                    parent.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        // --- 3. CAROUSEL SLIDER ENGINE ---
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const nextButton = document.querySelector('.carousel-btn-next');
+        const prevButton = document.querySelector('.carousel-btn-prev');
+        const dotsNav = document.querySelector('.carousel-dots');
+        
+        let currentIndex = 0;
+
+        // Build Navigation Dots dynamically based on item count
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+            dotsNav.appendChild(dot);
+        });
+        const dots = Array.from(dotsNav.children);
+
+        function updateSliderPosition() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach(d => d.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+        }
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSliderPosition();
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateSliderPosition();
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateSliderPosition();
+            });
+        });
+
+        // Auto-run carousel rotation safely every 7 seconds
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSliderPosition();
+        }, 7000);
+
+        // --- 4. SCROLL REVEAL ANIMATOR ---
+        const revealElements = document.querySelectorAll('.reveal');
+        function checkReveal() {
+            const triggerBottom = window.innerHeight * 0.85;
+            revealElements.forEach(el => {
+                const elTop = el.getBoundingClientRect().top;
+                if (elTop < triggerBottom) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkReveal);
+        checkReveal(); // First run verification
+
+        // --- 5. ANIMATED STATISTICS COUNTERS ---
+        const counters = document.querySelectorAll('.count');
+        let counterInitiated = false;
+
+        function runCounters() {
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 100;
+                
+                const updateCount = () => {
+                    const current = +counter.innerText;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current + increment);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target.toLocaleString() + (target === 99 ? '%' : '+');
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Trigger numerical spin animation cleanly when the user scrolls down to trust block section
+        window.addEventListener('scroll', () => {
+            const trustSection = document.querySelector('.trust-bar');
+            const sectionPos = trustSection.getBoundingClientRect().top;
+            const screenPos = window.innerHeight;
+            
+            if(sectionPos < screenPos && !counterInitiated) {
+                runCounters();
+                counterInitiated = true;
+            }
+        });
+
+        // --- 6. POPUP FRAMEWORK CONTROLS ---
+        function openPopup(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closePopup(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Exit Intent Detection Logic
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 20) { // Cursor moves toward browser close/URL interface bar area
+                if(!localStorage.getItem('exitPopupShown')) {
+                    openPopup('exitPopup');
+                    localStorage.setItem('exitPopupShown', 'true');
+                }
+            }
+        });
+
+        // --- 7. LEAD SUBMISSION ROUTINES ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            // EDIT HERE: Wire form submission parsing actions to your active endpoint or CRM API
+            alert('Success! Your destiny metrics have reached our secure vault. Coach Evelyn Vance will review your parameters personally within 12 hours.');
+            document.getElementById('landingForm').reset();
+        }
+
+        function handlePopupSubmit(e, popupId) {
+            e.preventDefault();
+            alert('Your priority reservation parameters have been updated. Our system will reach out via your listed secure channels.');
+            closePopup(popupId);
+        }
+    </script>
+</body>
+</html>
